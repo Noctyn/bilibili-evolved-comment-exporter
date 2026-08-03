@@ -17,10 +17,19 @@
 
 ## 安装方法
 
-在 Bilibili-Evolved 的「设置 → 自定义组件」中添加组件地址:
+### 方式一:直接下载文件导入(最简单)
+
+1. 下载本仓库的 [export-comment.js](./export-comment.js)(构建产物,无需自行编译)
+2. 打开 Bilibili-Evolved「设置面板 → 组件」
+3. 点击「浏览」,选择下载的 `export-comment.js` 文件即可完成安装
+4. 安装后在视频页 / 空间页的右下角功能面板中找到「导出评论区」按钮即可使用
+
+### 方式二:通过 URL 添加
+
+在「设置面板 → 组件」的输入框中粘贴组件地址后点击「添加」:
 
 ```
-https://<你的部署地址>/registry/dist/components/video/export-comment.js
+https://<你的部署地址>/export-comment.js
 ```
 
 或使用本地开发服务器构建产物地址(见下文「构建方法」)。
@@ -45,18 +54,19 @@ https://<你的部署地址>/registry/dist/components/video/export-comment.js
 
 ```
 export-comment/
-├── index.ts           # 组件元数据(widget 入口、URL 匹配、标签)
-├── Widget.vue         # 功能面板按钮(DefaultWidget)
-├── ExportComment.vue  # 主面板:双 Tab 表单 + 进度面板 + 统计面板 + 导出逻辑
-├── options.ts         # 组件选项定义
-├── utils.ts           # 纯逻辑工具:MD5 / BV-AV 转换 / Wbi 签名 / API 请求 / CSV
-├── index.md           # 组件文档(Bilibili-Evolved 内展示)
-└── README.md          # 项目说明(本文件)
+├── export-comment.js   # 构建产物(可直接下载导入 Bilibili-Evolved)
+├── index.ts            # 组件元数据(widget 入口、URL 匹配、标签)
+├── Widget.vue          # 功能面板按钮(DefaultWidget)
+├── ExportComment.vue   # 主面板:双 Tab 表单 + 进度面板 + 统计面板 + 导出逻辑
+├── options.ts          # 组件选项定义
+├── utils.ts            # 纯逻辑工具:MD5 / BV-AV 转换 / Wbi 签名 / API 请求 / CSV
+├── index.md            # 组件文档(Bilibili-Evolved 内展示)
+└── README.md           # 项目说明(本文件)
 ```
 
 ## 构建方法
 
-本组件源码与 Bilibili-Evolved 仓库内的 `registry/lib/components/video/export-comment/` 保持一致。构建依赖 Bilibili-Evolved 的 registry 构建体系:
+仓库内的 `export-comment.js` 为已构建产物,可直接使用。如需修改源码后重新构建,源码与 Bilibili-Evolved 仓库内的 `registry/lib/components/video/export-comment/` 保持一致,构建依赖 Bilibili-Evolved 的 registry 构建体系:
 
 ### 方式一:在 Bilibili-Evolved 仓库内构建
 
